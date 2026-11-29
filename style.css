@@ -107,6 +107,7 @@ body {
 header, nav, main, footer {
   max-width: 72rem;
   margin-inline: auto;
+  padding-inline: var(--space-3);
 }
 
 hr {
@@ -149,9 +150,8 @@ p {
   font-weight: 600;
 }
 
-/* Navigation Bar & Pill Button Links */
-.h-navbar,
-.f-navbar {
+/* Nav Bar & Button Links */
+.h-navbar, .f-navbar {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -175,8 +175,7 @@ li a {
   text-decoration: none;
 }
 
-.nav-btn,
-button {
+.nav-btn, button {
   display: inline-block;
   color: var(--color-ink);
   background-color: var(--color-bg);
@@ -222,11 +221,17 @@ button {
 }
 
 /* Proximity & Layout Containers */
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
 .designs, .series, .enviro, .chars, .paths, .employ {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: stretch;
+  align-items: center;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-3);
 }
@@ -240,6 +245,8 @@ section {
   flex-direction: column;
   gap: var(--space-2);
   width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
 }
 
 /* Tables & Forms */
@@ -266,6 +273,13 @@ img {
   height: auto;
   object-fit: cover;
   border-radius: var(--radius-md);
+}
+
+main img, section img {
+  width: auto;
+  max-width: min(100%, 24rem);
+  height: auto;
+  align-self: flex-start;
 }
 
 /* Cards & Component Variant */
@@ -375,6 +389,10 @@ footer {
     gap: var(--space-4);
     padding: var(--space-5) var(--space-3);
     align-items: stretch;
+  }
+  /* for filling in columns  */
+  .paths section {
+    max-width: none; 
   }
 
   .paths > .card-highlight {
