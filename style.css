@@ -409,11 +409,20 @@ footer {
     align-items: stretch;
   }
 
+  /* Only expand cards to fill tracks inside multi-column grids */
+  .paths .card,
+  .designs .card {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+  }
+}
+
   .card {
     width: auto;
     height: 100%;
   }
-}
+
 /* section for faq page  week 13*/
 
 
@@ -536,7 +545,8 @@ footer {
 
 /* Two-column desktop layout for form + contact table while keeping
    .studio-location spanning full width below */
-#main {
+
+   #main:has(> form):has(> table.table) {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-4);
@@ -551,7 +561,7 @@ footer {
     gap: var(--space-5);
   }
 
-  #main > .studio-location {
+  #main:has(> form):has(> table.table) > .studio-location {
     grid-column: 1 / -1;
     max-width: 100%;
   }
