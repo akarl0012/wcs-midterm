@@ -414,6 +414,86 @@ footer {
     height: 100%;
   }
 }
+/* section for faq page  week 13*/
+
+
+.faq-section {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.faq-item {
+  background-color: color-mix(in srgb, var(--color-surface) 28%, var(--color-bg));
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-surface) 42%, var(--color-bg));
+}
+
+.faq-question {
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+
+/* Remove default Safari/Chrome marker and add custom +/- indicator */
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.faq-item[open] > .faq-question::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--color-ink);
+}
+
+
+.faq-nested {
+  margin-top: var(--space-1);
+  background-color: var(--color-bg);
+  border-left: 3px solid var(--color-accent);
+}
+
+.faq-nested .faq-question {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+}
 
 /* Reduced Motion Guard */
 @media (prefers-reduced-motion: reduce) {
