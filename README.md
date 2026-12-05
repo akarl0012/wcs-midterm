@@ -29,4 +29,5 @@ added change to colour palette for lighthouse audit, accessibilty to text was bi
 Week 12 assignment, Heriarchy Alignment and Proximity fixes. 
 Proximity fix was found during code review that nothings was grouping the cards and h2 headers together. 
 December-12: Issues regarding the 404 errors of project and design were caused by the folders not matching the Github
-repo so clashing naming conventions were producing an error. 
+repo so clashing naming conventions were producing an error. Links also had to be checked and re written to follow
+hierachy properly due to changes of folder names. 
