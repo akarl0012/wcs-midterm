@@ -1,9 +1,9 @@
 /* =================================================================
    COLOR PALETTE DOCUMENTATION (All pairs meet WCAG AA contrast > 4.5:1)
-   - Primary Text (#1f1d1a) on Background (#faf8f5) -> Contrast ratio: 15.8:1 - Passed
-   - Accent Gold (#8a6d0b) on Background (#faf8f5) -> Contrast ratio: 4.9:1 - Passed
-   - Card Text (#1f1d1a) on Card Surface (#cbb682) -> Contrast ratio: 8.7:1 - Passed
-   - Highlight Text (#faf8f5) on Accent Gold (#8a6d0b) -> Contrast ratio: 4.9:1 - Passed
+- Primary Text (#1f1d1a) on Background (#faf8f5) -> Contrast ratio: 15.8:1 - Passed
+- Accent Gold (#8a6d0b) on Background (#faf8f5) -> Contrast ratio: 4.9:1 - Passed
+- Card Text (#1f1d1a) on Card Surface (#cbb682) -> Contrast ratio: 8.7:1 - Passed
+- Highlight Text (#faf8f5) on Accent Gold (#8a6d0b) -> Contrast ratio: 4.9:1 - Passed
    ================================================================= */
 
 :root {
@@ -69,7 +69,7 @@ body {
   min-height: 100%;
 }
 
-/* Accessibility Styles */
+/* Global Focus & Interactive Link Transitions */
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
@@ -91,7 +91,7 @@ a {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   text-decoration: none;
-  transition: top 180ms ease, background-color 180ms, color 180ms;
+  transition: top 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .skip-link:hover,
@@ -112,8 +112,11 @@ a {
   border: 0;
 }
 
-/*  Header */
-header, nav, main, footer {
+/* Header & Landmarks */
+header,
+nav,
+main,
+footer {
   max-width: 72rem;
   margin-inline: auto;
   padding-inline: var(--space-3);
@@ -160,7 +163,8 @@ p {
 }
 
 /* Nav Bar & Button Links */
-.h-navbar, .f-navbar {
+.h-navbar,
+.f-navbar {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -184,7 +188,8 @@ li a {
   text-decoration: none;
 }
 
-.nav-btn, button {
+.nav-btn,
+button {
   display: inline-block;
   color: var(--color-ink);
   background-color: var(--color-bg);
@@ -197,27 +202,28 @@ li a {
   border-radius: var(--radius-lg);
   border: 1.5px solid var(--color-accent);
   cursor: pointer;
+  transform: translateY(0);
   transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
-  .nav-btn:hover,
-  .nav-btn:focus-visible,
-  button:hover,
-  button:focus-visible {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0,0,0, 0.12);
-  }
- 
-  .nav-btn:active,
-  button:active {
-    background-color: var(--color-focus);
-    border-color: var(--color-focus);
-    color: var(--color-bg);
-    transform: translateY(0);
-  }
+.nav-btn:hover,
+.nav-btn:focus-visible,
+button:hover,
+button:focus-visible {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
 
+.nav-btn:active,
+button:active {
+  background-color: var(--color-focus);
+  border-color: var(--color-focus);
+  color: var(--color-bg);
+  transform: translateY(0);
+}
 
 .f-navbar .nav-link {
   color: var(--color-ink);
@@ -228,12 +234,12 @@ li a {
   text-decoration-color: transparent;
   text-underline-offset: 4px;
   transition: color 180ms ease, text-decoration-color 180ms ease, background-color 180ms ease;
+}
 
-  .f-navbar .nav-link:hover,
-  .f-navbar .nav-link:focus-visible {
-    color: var(--color-accent);
-    text-decoration-color: var(--color-accent);
-     }
+.f-navbar .nav-link:hover,
+.f-navbar .nav-link:focus-visible {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
 }
 
 /* Proximity & Layout Containers */
@@ -243,7 +249,12 @@ main {
   padding-inline: var(--space-3);
 }
 
-.designs, .series, .enviro, .chars, .paths, .employ {
+.designs,
+.series,
+.enviro,
+.chars,
+.paths,
+.employ {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -265,24 +276,6 @@ section {
   margin-inline: auto;
 }
 
-/* Tables & Forms */
-.table > * {
-  border: 3px solid var(--color-ink);
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  max-width: 25rem;
-}
-
-form div {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
 /* Images */
 img {
   max-width: 100%;
@@ -291,7 +284,8 @@ img {
   border-radius: var(--radius-md);
 }
 
-main img, section img {
+main img,
+section img {
   width: auto;
   max-width: min(100%, 24rem);
   height: auto;
@@ -308,6 +302,8 @@ main img, section img {
   justify-content: flex-start;
   gap: var(--space-2);
   width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
   min-width: 0;
   overflow: hidden;
   overflow-wrap: break-word;
@@ -319,13 +315,13 @@ main img, section img {
   padding: var(--space-3);
   transform: translateY(0);
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
 
-  .card:hover 
-  .card:focus-within {
-    transform: translateY(-6px);
-    border-color: var(--color-accent);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
-  }
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
 }
 
 /* Component Variant: Highlighted Announcement Banner */
@@ -346,22 +342,25 @@ main img, section img {
   padding: 0;
 }
 
-.card img, .card .product-image {
+.card img,
+.card .product-image {
   width: 100%;
-  height: 14rem;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--radius-md);
   flex-shrink: 0;
-  transform: scale(1); 
+  transform: scale(1);
   transition: transform 220ms ease;
 }
 
-.card:hover .product-image 
+.card:hover .product-image,
 .card:focus-within .product-image {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
-/* Card Copys */
+/* Card Copy */
 .card .product-description {
   font-size: var(--font-size-sm);
   line-height: 1.5;
@@ -377,75 +376,184 @@ main img, section img {
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
   transition: color 180ms ease, background-color 180ms ease;
-
-  .card .product-description a:hover,
-  .card .product-description a:focus-visible {
-    color: var(--color-accent);
-    background-color: var(--color-bg);
-    border-radius: var(--radius-sm);
-    padding: 0 var(--space-1);
-  }
 }
 
-footer {
-  margin-top: var(--space-4);
+.card .product-description a:hover,
+.card .product-description a:focus-visible {
+  color: var(--color-accent);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+/* Contact Page Layout, Forms & Directory Table */
+#main:has(> form):has(> table.table) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
   padding-bottom: var(--space-4);
+  align-items: start;
 }
 
-/* Responsive Breakpoints */
-@media (min-width: 48rem) {
-  .h-navbar,
-  .f-navbar {
-    flex-direction: row;
-    justify-content: space-around;
-    min-height: 5rem;
-  }
+#main form {
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background-color: color-mix(in srgb, var(--color-surface) 22%, var(--color-bg));
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
-@media (min-width: 64rem) {
-  .paths {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-3);
-    align-items: stretch;
-  }
-  /* for filling in columns  */
-  .paths section {
-    max-width: none; 
-  }
-
-  .paths > .card-highlight {
-    grid-column: 1 / -1;
-    padding: var(--space-4);
-    margin-bottom: var(--space-2);
-  }
-
-  .designs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-4);
-    padding: var(--space-5);
-    align-items: stretch;
-  }
-
-  /* Only expand cards to fill tracks inside multi-column grids */
-  .paths .card,
-  .designs .card {
-    max-width: none;
-    width: 100%;
-    height: 100%;
-  }
+#main form > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
-  .card {
-    width: auto;
-    height: 100%;
-  }
+#main label,
+#main legend {
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  color: var(--color-ink);
+}
 
-/* section for faq page  week 13*/
+#main input[type="text"],
+#main input[type="email"],
+#main select,
+#main textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  border: 1.5px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+  border-radius: var(--radius-sm);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
 
+#main input[type="text"]:hover,
+#main input[type="email"]:hover,
+#main select:hover,
+#main textarea:hover,
+#main input[type="text"]:focus-visible,
+#main input[type="email"]:focus-visible,
+#main select:focus-visible,
+#main textarea:focus-visible {
+  border-color: var(--color-focus);
+}
 
+#main textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+#main fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--color-bg) 75%, transparent);
+}
+
+#main legend {
+  padding-inline: var(--space-1);
+}
+
+#main fieldset input[type="radio"] {
+  accent-color: var(--color-accent);
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  cursor: pointer;
+  transition: accent-color 180ms ease, outline-offset 180ms ease;
+}
+
+#main fieldset label {
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+#main fieldset label:hover,
+#main fieldset label:focus-visible {
+  color: var(--color-accent);
+}
+
+#main button[type="submit"] {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-5);
+}
+
+/* Contact List Table */
+#main table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  background-color: color-mix(in srgb, var(--color-surface) 22%, var(--color-bg));
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+#main table.table > * {
+  border: none;
+}
+
+#main table.table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+
+#main table.table th,
+#main table.table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+}
+
+#main table.table thead th {
+  background-color: color-mix(in srgb, var(--color-surface) 50%, var(--color-bg));
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+#main table.table tbody th {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+#main table.table tbody tr {
+  transition: background-color 180ms ease;
+}
+
+#main table.table tbody tr:hover,
+#main table.table tbody tr:focus-within {
+  background-color: color-mix(in srgb, var(--color-surface) 30%, var(--color-bg));
+}
+
+#main table.table tfoot td {
+  border-bottom: none;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-surface) 18%, var(--color-bg));
+}
+
+/* FAQ Accordion Component */
 .faq-section {
   width: 100%;
   max-width: 48rem;
@@ -488,7 +596,11 @@ footer {
   transition: color 180ms ease;
 }
 
-/* Remove default Safari/Chrome marker and add custom +/- indicator */
+.faq-question:hover,
+.faq-question:focus-visible {
+  color: var(--color-accent);
+}
+
 .faq-question::-webkit-details-marker {
   display: none;
 }
@@ -505,6 +617,7 @@ footer {
 
 .faq-item[open] > .faq-question::after {
   content: "−";
+  transform: rotate(180deg);
 }
 
 .faq-answer {
@@ -514,7 +627,6 @@ footer {
   gap: var(--space-2);
   color: var(--color-ink);
 }
-
 
 .faq-nested {
   margin-top: var(--space-1);
@@ -527,7 +639,7 @@ footer {
   color: var(--color-accent);
 }
 
-/* Studio Location Map Embed for week 13 Components*/
+/* Studio Location Map Embed */
 .studio-location {
   width: 100%;
   max-width: 48rem;
@@ -535,6 +647,11 @@ footer {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  background-color: color-mix(in srgb, var(--color-surface) 22%, var(--color-bg));
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
 .map-container {
@@ -557,27 +674,55 @@ footer {
   display: block;
 }
 
-.contact-page .faq-section,
-.contact-page .studio-location {
-  max-width: 100%;
+footer {
+  margin-top: var(--space-4);
+  padding-bottom: var(--space-4);
 }
 
-/* 
-   CONTACT PAGE (#main with form, .table, and .studio-location)
-
-/* Two-column desktop layout for form + contact table while keeping
-   .studio-location spanning full width below */
-
-   #main:has(> form):has(> table.table) {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-4);
-  align-items: start;
+/* Responsive Breakpoints */
+@media (min-width: 48rem) {
+  .h-navbar,
+  .f-navbar {
+    flex-direction: row;
+    justify-content: space-around;
+    min-height: 5rem;
+  }
 }
 
 @media (min-width: 64rem) {
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-3);
+    align-items: stretch;
+  }
+
+  .paths section {
+    max-width: none;
+  }
+
+  .paths > .card-highlight {
+    grid-column: 1 / -1;
+    padding: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+
+  .designs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-5);
+    align-items: stretch;
+  }
+
+  .paths .card,
+  .designs .card {
+    max-width: none;
+    margin-inline: 0;
+    height: 100%;
+  }
+
   #main:has(> form):has(> table.table) {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: var(--space-5);
@@ -589,158 +734,6 @@ footer {
   }
 }
 
-/* Form Card & Controls */
-#main form {
-  width: 100%;
-  max-width: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  background-color: color-mix(in srgb, var(--color-surface) 22%, var(--color-bg));
-  border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-}
-
-#main form > div {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-#main label,
-#main legend {
-  font-weight: 700;
-  font-size: var(--font-size-sm);
-  color: var(--color-ink);
-}
-
-#main input[type="text"],
-#main input[type="email"],
-#main select,
-#main textarea {
-  width: 100%;
-  padding: var(--space-2) var(--space-3);
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  color: var(--color-ink);
-  background-color: var(--color-bg);
-  border: 1.5px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
-  border-radius: var(--radius-sm);
-}
-
-#main textarea {
-  min-height: 7rem;
-  resize: vertical;
-}
-
-#main input:focus-visible,
-#main select:focus-visible,
-#main textarea:focus-visible {
-  border-color: var(--color-focus);
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-#main fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  margin: 0;
-  padding: var(--space-3);
-  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
-  border-radius: var(--radius-md);
-  background-color: color-mix(in srgb, var(--color-bg) 75%, transparent);
-}
-
-#main legend {
-  padding-inline: var(--space-1);
-}
-
-#main fieldset input[type="radio"] {
-  accent-color: var(--color-accent);
-  width: 1rem;
-  height: 1rem;
-  margin: 0;
-}
-
-#main fieldset label {
-  font-weight: 600;
-  cursor: pointer;
-}
-
-#main button[type="submit"] {
-  align-self: flex-start;
-  padding: var(--space-2) var(--space-5);
-}
-
-/* Contact List Table */
-#main table.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--font-size-sm);
-  background-color: color-mix(in srgb, var(--color-surface) 22%, var(--color-bg));
-  border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-}
-
-#main table.table > * {
-  border: none; /* Overrides old .table > * { border: 3px solid var(--color-ink) } */
-}
-
-#main table.table caption {
-  caption-side: top;
-  text-align: left;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  padding: var(--space-4) var(--space-4) var(--space-2);
-}
-
-#main table.table th,
-#main table.table td {
-  padding: var(--space-2) var(--space-3);
-  text-align: left;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
-}
-
-#main table.table thead th {
-  background-color: color-mix(in srgb, var(--color-surface) 50%, var(--color-bg));
-  color: var(--color-ink);
-  font-weight: 700;
-}
-
-#main table.table tbody th {
-  font-weight: 700;
-  color: var(--color-ink);
-}
-
-#main table.table tbody tr:hover {
-  background-color: color-mix(in srgb, var(--color-surface) 30%, var(--color-bg));
-}
-
-#main table.table tfoot td {
-  border-bottom: none;
-  padding: var(--space-3) var(--space-4);
-  font-weight: 600;
-  color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--color-surface) 18%, var(--color-bg));
-}
-
-/* Studio Location Map Wrapper */
-#main .studio-location {
-  background-color: color-mix(in srgb, var(--color-surface) 22%, var(--color-bg));
-  border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-}
-
-
 /* Reduced Motion Guard */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -751,6 +744,7 @@ footer {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .nav-btn:hover,
   .nav-btn:focus-visible,
   button:hover,
