@@ -75,6 +75,11 @@ body {
   outline-offset: 3px;
 }
 
+a {
+  color: inherit;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
 .skip-link {
   position: absolute;
   top: -6.25rem;
@@ -86,10 +91,14 @@ body {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   text-decoration: none;
+  transition: top 180ms ease, background-color 180ms, color 180ms;
 }
 
-.skip-link:focus {
+.skip-link:hover,
+.skip-link:focus-visible {
   top: var(--space-2);
+  background: var(--color-focus);
+  color: var(--color-bg);
 }
 
 .visually-hidden {
@@ -188,36 +197,43 @@ li a {
   border-radius: var(--radius-lg);
   border: 1.5px solid var(--color-accent);
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
 
-  &:hover,
-  &:focus-visible {
+  .nav-btn:hover,
+  .nav-btn:focus-visible,
+  button:hover,
+  button:focus-visible {
     background-color: var(--color-accent);
     color: var(--color-bg);
     transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0, 0.12);
   }
-
-  &:active {
+ 
+  .nav-btn:active,
+  button:active {
     background-color: var(--color-focus);
     border-color: var(--color-focus);
     color: var(--color-bg);
     transform: translateY(0);
   }
-}
+
 
 .f-navbar .nav-link {
   color: var(--color-ink);
   font-weight: 600;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  transition: color 0.2s ease;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 180ms ease, text-decoration-color 180ms ease, background-color 180ms ease;
 
-  &:hover,
-  &:focus-visible {
+  .f-navbar .nav-link:hover,
+  .f-navbar .nav-link:focus-visible {
     color: var(--color-accent);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+    text-decoration-color: var(--color-accent);
+     }
 }
 
 /* Proximity & Layout Containers */
@@ -301,9 +317,11 @@ main img, section img {
   border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
   padding: var(--space-3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transform: translateY(0);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 
-  &:hover {
+  .card:hover 
+  .card:focus-within {
     transform: translateY(-6px);
     border-color: var(--color-accent);
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
@@ -334,10 +352,12 @@ main img, section img {
   object-fit: cover;
   border-radius: var(--radius-md);
   flex-shrink: 0;
-  transition: transform 0.35s ease;
+  transform: scale(1); 
+  transition: transform 220ms ease;
 }
 
-.card:hover .product-image {
+.card:hover .product-image 
+.card:focus-within .product-image {
   transform: scale(1.03);
 }
 
@@ -356,10 +376,10 @@ main img, section img {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color 180ms ease, background-color 180ms ease;
 
-  &:hover,
-  &:focus-visible {
+  .card .product-description a:hover,
+  .card .product-description a:focus-visible {
     color: var(--color-accent);
     background-color: var(--color-bg);
     border-radius: var(--radius-sm);
@@ -446,7 +466,7 @@ footer {
   border: 1.5px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
   border-radius: var(--radius-md);
   padding: var(--space-2) var(--space-3);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 200ms ease, background-color 200ms ease;
 }
 
 .faq-item[open] {
@@ -465,6 +485,7 @@ footer {
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) 0;
+  transition: color 180ms ease;
 }
 
 /* Remove default Safari/Chrome marker and add custom +/- indicator */
@@ -478,6 +499,8 @@ footer {
   font-weight: 700;
   color: var(--color-accent);
   flex-shrink: 0;
+  transform: rotate(0deg);
+  transition: transform 200ms ease, color 180ms ease;
 }
 
 .faq-item[open] > .faq-question::after {
@@ -539,9 +562,8 @@ footer {
   max-width: 100%;
 }
 
-/* =================================================================
+/* 
    CONTACT PAGE (#main with form, .table, and .studio-location)
-   ================================================================= */
 
 /* Two-column desktop layout for form + contact table while keeping
    .studio-location spanning full width below */
@@ -728,5 +750,15 @@ footer {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .nav-btn:hover,
+  .nav-btn:focus-visible,
+  button:hover,
+  button:focus-visible,
+  .card:hover,
+  .card:focus-within,
+  .card:hover .product-image,
+  .card:focus-within .product-image {
+    transform: none !important;
   }
 }
