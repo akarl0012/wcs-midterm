@@ -31,3 +31,6 @@ Proximity fix was found during code review that nothings was grouping the cards 
 December-12: Issues regarding the 404 errors of project and design were caused by the folders not matching the Github
 repo so clashing naming conventions were producing an error. Links also had to be checked and re written to follow
 hierachy properly due to changes of folder names. 
+Week 13 CSS - Changed transition elements to match the 150ms-250ms requirement. 
+- added focus-visable to all hover states. 
+- added reduced motion gaurd 
