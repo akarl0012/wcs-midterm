@@ -34,3 +34,6 @@ hierachy properly due to changes of folder names.
 Week 13 CSS - Changed transition elements to match the 150ms-250ms requirement. 
 - added focus-visable to all hover states. 
 - added reduced motion gaurd 
+December 10th: Character HTML and CSS update
+added character page Mage and linked to character page
+CSS styles copied over and updated to a gallery design
